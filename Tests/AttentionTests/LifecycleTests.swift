@@ -121,10 +121,13 @@ struct LifecycleTests {
         let note = try #require(model.openNotes.first)
         let controller = PanelController(note, model: model, occupied: [])
         let sticky = controller.panel
+        // Keep the test behind the desktop on a shared Mac. On a disposable
+        // runner, use normal floating levels so the desktop cannot intercept
+        // the lookup. No mouse events are generated in either case.
+        let isolated = ProcessInfo.processInfo.environment["ATTENTION_TEST_DISPLAY"] == "isolated"
+        if isolated { sticky.center() }
         let frame = sticky.frame
-        // Start hit testing at our own anchor beneath the desktop. Nothing is
-        // drawn over the user's apps and no pointer events are generated.
-        let base = Int(CGWindowLevelForKey(.desktopWindow)) - 3
+        let base = isolated ? NSWindow.Level.floating.rawValue - 1 : Int(CGWindowLevelForKey(.desktopWindow)) - 3
         func window(_ offset: Int) -> NSPanel {
             let window = NSPanel(
                 contentRect: frame, styleMask: [.nonactivatingPanel, .borderless], backing: .buffered, defer: false)
@@ -145,10 +148,12 @@ struct LifecycleTests {
             controller.sync(note)
             sticky.level = .init(rawValue: base + 1)
             sticky.orderFrontRegardless()
+            sticky.displayIfNeeded()
             RunLoop.main.run(until: Date().addingTimeInterval(0.08))
             let expected = passive ? underlying.windowNumber : sticky.windowNumber
             for point in [title, body] {
-                #expect(NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: anchor.windowNumber) == expected)
+                let hit = NSWindow.windowNumber(at: point, belowWindowWithWindowNumber: anchor.windowNumber)
+                #expect(hit == expected, "Point \(point), click-through \(passive), sticky \(sticky.windowNumber)")
             }
         }
     }

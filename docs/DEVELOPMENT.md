@@ -28,7 +28,7 @@ scripts/package-app.sh
 ```
 
 - The [core tests](../Tests/NoteCoreTests) cover the file format, timers, desktop geometry and transitions between open, waiting, done and archived.
-- The [app tests](../Tests/AttentionTests) cover editing, lifecycle, access choices and where macOS routes a click. The click test puts its own test windows behind the desktop.
+- The [app tests](../Tests/AttentionTests) cover editing, lifecycle, access choices and where macOS routes a click. The click test uses windows behind the desktop on a shared Mac and floating windows on the isolated GitHub runner. It never generates mouse events.
 - The [MCP test](../scripts/test-mcp.py) launches the built app and helper with temporary sample data. It checks reads, updates, conflicts, privacy scopes and shutdown. It doesn’t require Codex or an account.
 - The [packaging check](../scripts/package-app.sh) verifies both executables, the icon resources and the local signature, then extracts the ZIP and checks the signature again.
 
