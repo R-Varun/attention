@@ -29,8 +29,10 @@ struct NoteGridTests {
         ] {
             let screen = CGRect(origin: CGPoint(x: -210, y: -560), size: size)
             for n in [1, 3, 6, 16, 48, 105] {
-                let items = (0..<n).map {
-                    NoteGrid.Item(UUID(), folded: $0 % 4 == 2, height: CGFloat(180 + ($0 * 71) % 350))
+                let items = (0..<n).map { index -> NoteGrid.Item in
+                    let height = 180 + (index * 71) % 350
+                    let folded = index % 4 == 2
+                    return NoteGrid.Item(UUID(), folded: folded, height: CGFloat(height))
                 }
                 let plan = NoteGrid.plan(items, in: screen, corner: .right)
                 let frames = Array(plan.frames.values)
