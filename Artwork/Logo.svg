@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 102" width="452" height="102" role="img" aria-label="Attention">
+  <title>Attention</title>
+    <circle cx="36" cy="62" r="21" transform="translate(0 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M57 42V82" transform="translate(0 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M83 26V69Q83 84 99 82M73 42H99" transform="translate(2 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M123 26V69Q123 84 139 82M113 42H139" transform="translate(6 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M155 61H194C194 49 186 40 175 40C162 40 154 49 154 62C154 76 164 84 177 84Q187 84 193 78" transform="translate(9 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M212 82V42M212 60C212 35 248 33 248 58V82" transform="translate(10 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M273 26V69Q273 84 289 82M263 42H289" transform="translate(13 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M308 43V82" transform="translate(13 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="349" cy="62" r="21" transform="translate(12 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M389 82V42M389 60C389 35 425 33 425 58V82" transform="translate(11 0)" stroke="#141414" stroke-width="13.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#FFC526" d="M303 10H313Q318 10 318 15V21L309 30H303Q298 30 298 25V15Q298 10 303 10" transform="translate(13 0)"/>
+  <path fill="#CF7300" d="M318 21H314Q309 21 309 26V30Z" transform="translate(13 0)"/>
+</svg>

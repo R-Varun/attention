@@ -1,0 +1,27 @@
+# Local build products
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+dist/
+.DS_Store
+
+# Personal notes, settings and local tooling
+.env*
+.private/
+notes.json
+notes.json.*
+mcp-port
+*.sqlite*
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+/AGENTS.md
+/CLAUDE.md
+/.gpt-pool.json
+/.codex/
+/.claude/
+/docs/product/
+/docs/VERIFICATION.md

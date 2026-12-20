@@ -1,0 +1,55 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build Attention
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Test debug build
+        run: swift test
+
+      - name: Test release build
+        run: swift test -c release
+
+      - name: Build the app and MCP helper
+        run: scripts/build-app.sh
+
+      - name: Test the packaged app with sample notes
+        run: python3 scripts/test-mcp.py
+
+      - name: Verify and archive the app
+        run: scripts/package-app.sh
+
+      - name: Keep the local test build for seven days
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Attention-macOS-${{ runner.arch }}-ad-hoc
+          path: dist/Attention.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
