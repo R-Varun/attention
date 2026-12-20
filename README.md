@@ -3,55 +3,42 @@
   <img src="Artwork/Logo.svg" width="212" alt="Attention">
 </picture>
 
-Sticky notes for macOS that come back when you’re ready to pick up the work.
+I juggle a lot of priorities. I wanted to keep track of them all and still have **one thing right in front of me**. So I made a sticky notes app for my Mac.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/desk-dark.png">
-  <img src="docs/images/desk.png" alt="A pinned note asks whether to ship a new checkout. A timer is running, one of two checks is done, and two other notes are folded down to their titles.">
+  <img src="docs/images/desk.png" alt="A pinned note marked Current asks whether to ship a new checkout. Two other notes are folded down to their titles.">
 </picture>
 
-[Build on your Mac](#build-on-your-mac) · [Shortcuts and everyday use](docs/GUIDE.md) · [Optional MCP setup](docs/MCP.md) · [MIT license](LICENSE)
-
-## Why I made it
-
-I’ll ask Codex to run a check, switch to a draft for another project and get a reply about something I put aside yesterday. I can usually find the work again. What I lose is the question I was trying to answer when I left.
-
-I wanted that question to sit in the corner of my screen. When I can’t do anything about it, I want it out of the way until I can.
-
-I built Attention for my own Mac and keep it here so I can maintain it in the open. If you tend to have several things in flight and only one you can actually move forward, you might find it useful too.
+[Build on your Mac](#build-on-your-mac) · [Shortcuts](docs/GUIDE.md#shortcuts) · [Connect Codex](docs/MCP.md) · [MIT license](LICENSE)
 
 ## How I use a note
 
-Take the checkout question above.
+I keep one sticky per effort. Figuring out whether to ship the new checkout might take a Slack thread, two pull requests on GitHub and a test run in Codex. I want one place to see where I left off and what I’m waiting on.
 
-1. **Write down what would change the decision.** I’d keep the old checkout if errors went up on mobile. That goes right under the question, along with two things to check.
-2. **Leave a way back.** While the phone test runs, I choose **Wait**, write “Mobile test results” and set the note to return in 15 minutes. The note leaves my screen. When it comes back, the reason comes with it.
-3. **Save the answer.** I choose **Resolve** and write down what I decided and why. Next time someone asks, I can search for “checkout” with **⌥⌘J**. Reopening the note keeps that earlier decision in the history.
+Choosing **Make current** is my way of saying, “This is what I’m working on right now.” I pin that note above my other windows and fold the rest down to their titles. It stays in sight as I switch apps.
+
+If I’m blocked, **Wait** lets me pick a time for the note to come back. I use **Resolve** to jot down what I decided and why. I can find it later with **⌥⌘J**.
 
 <details>
-<summary>See the saved decision in the library</summary>
+<summary>See the saved decision</summary>
 
-![The Done view shows the decision to keep the old checkout, the reason and the two completed checks.](docs/images/decisions.png)
+![The Done view shows why I kept the old checkout and the two checks I ran.](docs/images/decisions.png)
 
 </details>
 
-## A few things I care about
-
-- **A line is enough.** “Book the train home” and a decision spanning several projects both fit on a sticky. Steps are optional. Ticking the last one leaves the decision to me.
-- **A reminder should earn its space.** I keep one note expanded and fold the rest. After two quiet days a note shows up in Review, where I can keep it or put it away.
-- **The browser still needs its corner.** I can leave room for the account menu or press **⌃⌥⌘P** to click through every note. The titles and timer stay visible. The same keys bring the controls back.
-- **Sharing is a choice.** Notes live in a local file on my Mac. There’s no account, activity tracking or built-in AI service. I can copy a note as Markdown or explicitly share selected notes with a [local MCP client](docs/MCP.md).
-
 <details>
-<summary>See the two ways to keep browser controls within reach</summary>
+<summary>What if a sticky gets in the way?</summary>
 
-![A sample browser with the full sticky below its toolbar on the left and a click-through title with a timer on the right.](docs/images/browser.png)
+I usually leave room for the browser toolbar with **Keep top clear**. If I need to click something behind a note, **⌃⌥⌘P** lets me click right through it. The title and timer stay visible. Press the same keys again to edit.
+
+![A browser with room above the sticky on the left and a click-through title on the right.](docs/images/browser.png)
 
 </details>
 
 ## Build on your Mac
 
-You’ll need **macOS 26 or later** and **Xcode 26 or later** with Swift 6.2 or newer. Open Xcode once to finish setup. There are no third-party packages.
+You’ll need **macOS 26 or later** and **Xcode 26 or later** with Swift 6.2 or newer. Open Xcode once to finish setup.
 
 ```sh
 git clone https://github.com/R-Varun/attention.git
@@ -60,8 +47,8 @@ scripts/build-app.sh
 open dist/Attention.app
 ```
 
-This builds a locally signed app. To keep it, quit Attention and drag `dist/Attention.app` into Applications. I’m sharing the source for now. There’s no notarized installer.
+Press **⌥⌘N** to write your first note. To keep the app, quit Attention and drag `dist/Attention.app` into Applications. This is a local build. There’s no notarized installer.
 
-Press **⌥⌘N** to write a note. The menu bar icon has the same commands if a shortcut is taken. To try the examples without opening your own notes, run `open -n dist/Attention.app --args --sample`.
+Notes stay on your Mac. Sharing with Codex or another MCP client is optional and off by default.
 
 [Everyday use and backups](docs/GUIDE.md) · [How it works](docs/ARCHITECTURE.md) · [Build and test](docs/DEVELOPMENT.md) · [GitHub Actions](https://github.com/R-Varun/attention/actions/workflows/macos.yml)
